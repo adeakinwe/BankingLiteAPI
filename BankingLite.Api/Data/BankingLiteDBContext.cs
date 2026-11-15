@@ -13,6 +13,7 @@ namespace BankingLite.Api.Data
         public DbSet<User> User { get; set; } = null!;
         public DbSet<Account> Account { get; set; } = null!;
         public DbSet<Transaction> Transaction { get; set; } = null!;
+        public DbSet<ExternalPayment> ExternalPayment { get; set; } = null!;
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -74,6 +75,18 @@ namespace BankingLite.Api.Data
                     .WithMany()
                     .HasForeignKey(e => e.RecipientAccountId)
                     .OnDelete(DeleteBehavior.Restrict);
+            });
+
+            modelBuilder.Entity<ExternalPayment>(entity =>
+            {
+                entity.ToTable("ExternalPayment");
+                entity.HasKey(e => e.PaymentId);
+                entity.Property(e => e.PaymentId).HasColumnName("id");
+                entity.Property(e => e.Email).HasColumnName("email").IsRequired();
+                entity.Property(e => e.Amount).HasColumnName("amount").HasColumnType("decimal(18,2)").IsRequired();
+                entity.Property(e => e.Reference).HasColumnName("reference").IsRequired();
+                entity.Property(e => e.CreatedAt).HasColumnName("created_at").IsRequired();
+                entity.Property(e => e.IdempotencyKey).HasColumnName("idempotency_key").IsRequired();
             });
 
             base.OnModelCreating(modelBuilder);

@@ -56,6 +56,43 @@ namespace BankingLite.Api.Migrations
                     b.ToTable("account", (string)null);
                 });
 
+            modelBuilder.Entity("BankingLite.Api.Models.Entities.ExternalPayment", b =>
+                {
+                    b.Property<long>("PaymentId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint")
+                        .HasColumnName("id");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<long>("PaymentId"));
+
+                    b.Property<decimal>("Amount")
+                        .HasColumnType("decimal(18,2)")
+                        .HasColumnName("amount");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime(6)")
+                        .HasColumnName("created_at");
+
+                    b.Property<string>("Email")
+                        .IsRequired()
+                        .HasColumnType("longtext")
+                        .HasColumnName("email");
+
+                    b.Property<string>("IdempotencyKey")
+                        .IsRequired()
+                        .HasColumnType("longtext")
+                        .HasColumnName("idempotency_key");
+
+                    b.Property<string>("Reference")
+                        .IsRequired()
+                        .HasColumnType("longtext")
+                        .HasColumnName("reference");
+
+                    b.HasKey("PaymentId");
+
+                    b.ToTable("ExternalPayment", (string)null);
+                });
+
             modelBuilder.Entity("BankingLite.Api.Models.Entities.Transaction", b =>
                 {
                     b.Property<int>("Id")
