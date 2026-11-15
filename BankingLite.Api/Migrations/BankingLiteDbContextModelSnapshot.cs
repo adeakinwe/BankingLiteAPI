@@ -80,15 +80,21 @@ namespace BankingLite.Api.Migrations
 
                     b.Property<string>("IdempotencyKey")
                         .IsRequired()
-                        .HasColumnType("longtext")
+                        .HasColumnType("varchar(255)")
                         .HasColumnName("idempotency_key");
 
                     b.Property<string>("Reference")
                         .IsRequired()
-                        .HasColumnType("longtext")
+                        .HasColumnType("varchar(255)")
                         .HasColumnName("reference");
 
                     b.HasKey("PaymentId");
+
+                    b.HasIndex("IdempotencyKey")
+                        .IsUnique();
+
+                    b.HasIndex("Reference")
+                        .IsUnique();
 
                     b.ToTable("ExternalPayment", (string)null);
                 });

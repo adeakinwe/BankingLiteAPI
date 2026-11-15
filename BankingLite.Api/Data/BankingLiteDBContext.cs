@@ -85,8 +85,10 @@ namespace BankingLite.Api.Data
                 entity.Property(e => e.Email).HasColumnName("email").IsRequired();
                 entity.Property(e => e.Amount).HasColumnName("amount").HasColumnType("decimal(18,2)").IsRequired();
                 entity.Property(e => e.Reference).HasColumnName("reference").IsRequired();
+                entity.HasIndex(e => e.Reference).IsUnique();
                 entity.Property(e => e.CreatedAt).HasColumnName("created_at").IsRequired();
                 entity.Property(e => e.IdempotencyKey).HasColumnName("idempotency_key").IsRequired();
+                entity.HasIndex(e => e.IdempotencyKey).IsUnique();
             });
 
             base.OnModelCreating(modelBuilder);
