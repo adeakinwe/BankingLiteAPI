@@ -83,6 +83,10 @@ namespace BankingLite.Api.Migrations
                         .HasColumnType("varchar(255)")
                         .HasColumnName("idempotency_key");
 
+                    b.Property<string>("Payload")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
                     b.Property<string>("Reference")
                         .IsRequired()
                         .HasColumnType("varchar(255)")

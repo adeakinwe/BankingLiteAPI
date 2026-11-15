@@ -1,7 +1,9 @@
+using BankingLite.Api.Models.DTOs;
+
 namespace BankingLite.Api.Interface
 {
-    public class IExternalPaymentRepo
+    public interface IExternalPaymentRepo
     {
-        
+        Task<PaymentResponse>ProcessPayment(PaymentRequest request);
     }
 }
