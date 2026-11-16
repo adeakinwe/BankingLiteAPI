@@ -28,11 +28,11 @@ namespace BankingLite.Api.Controllers
             }
             catch (InvalidOperationException ex)
             {
-                return BadRequest(ex.Message);
+                return Ok(new { Success = false, Message = ex.Message, Reference = "" });
             }
             catch (ArgumentException ex)
             {
-                return BadRequest(ex.Message);
+                return Ok(new { Success = false, Message = ex.Message, Reference = "" });
             }
             catch (Exception ex)
             {
