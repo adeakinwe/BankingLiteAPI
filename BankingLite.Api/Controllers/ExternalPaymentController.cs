@@ -36,6 +36,11 @@ namespace BankingLite.Api.Controllers
             }
             catch (Exception ex)
             {
+                if (ex is HttpRequestException httpException)
+                {
+                    if (httpException.StatusCode == System.Net.HttpStatusCode.ServiceUnavailable)
+                        return StatusCode(503, "Service Unavailable");
+                }
                 return StatusCode(500, $"Internal server error: {ex.Message}");
             }
         }
