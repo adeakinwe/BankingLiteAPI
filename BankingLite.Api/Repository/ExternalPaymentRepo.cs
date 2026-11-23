@@ -54,7 +54,8 @@ namespace BankingLite.Api.Repository
                     Message = "Payment processed succesfully",
                     Reference = payment.Reference,
                 };
-
+                
+                await Task.Delay(15000); //testing timeout for 15 secs
                 return paymentResponse;
             }
             catch
