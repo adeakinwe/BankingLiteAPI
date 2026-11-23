@@ -55,7 +55,7 @@ namespace BankingLite.Api.Repository
                     Reference = payment.Reference,
                 };
                 
-                await Task.Delay(15000); //testing timeout for 15 secs
+                //await Task.Delay(15000); //testing timeout for 15 secs
                 return paymentResponse;
             }
             catch
