@@ -92,6 +92,11 @@ namespace BankingLite.Api.Migrations
                         .HasColumnType("varchar(255)")
                         .HasColumnName("reference");
 
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasColumnType("longtext")
+                        .HasColumnName("status");
+
                     b.HasKey("PaymentId");
 
                     b.HasIndex("IdempotencyKey")

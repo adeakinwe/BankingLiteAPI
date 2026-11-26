@@ -16,6 +16,30 @@ namespace BankingLite.Api.Repository
             _context = context;
         }
 
+        public async Task<PaymentStatus> PaymentTransactionStatus(string idempotencyKey)
+        {
+            string key = idempotencyKey.Trim();
+
+           var result = await _context.ExternalPayment.Where(p => p.IdempotencyKey == key)
+           .Select(p => new PaymentStatus
+           {
+               Message = $"Transaction successful on {p.CreatedAt}",
+               Reference = p.Reference,
+               Status = "Successful"
+           }).FirstOrDefaultAsync();
+
+           if (result != null) return result;
+           else
+            {
+                return new PaymentStatus
+                {
+                    Message = "Transaction not found",
+                    Reference = "",
+                    Status = "Not Found"
+                };
+            }
+        }
+
         public async Task<PaymentResponse> ProcessPayment(PaymentRequest request)
         {
             if (request.amount <= 0)
@@ -41,7 +65,8 @@ namespace BankingLite.Api.Repository
                     IdempotencyKey = request.idempotencyKey,
                     Reference = Guid.NewGuid().ToString(),
                     CreatedAt = DateTime.UtcNow,
-                    Payload = JsonSerializer.Serialize(request)
+                    Payload = JsonSerializer.Serialize(request),
+                    Status = "Successful"
                 };
 
                 _context.ExternalPayment.Add(payment);
@@ -55,7 +80,7 @@ namespace BankingLite.Api.Repository
                     Reference = payment.Reference,
                 };
                 
-                //await Task.Delay(15000); //testing timeout for 15 secs
+                await Task.Delay(15000); //testing timeout for 15 secs
                 return paymentResponse;
             }
             catch

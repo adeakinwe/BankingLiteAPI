@@ -16,5 +16,6 @@ namespace BankingLite.Api.Models.Entities
         public DateTime CreatedAt { get; set;}
         [Required]
         public string Payload { get; set; } = string.Empty;
+        public required string Status { get; set; }
     }
 }
