@@ -25,7 +25,7 @@ namespace BankingLite.Api.Repository
            {
                Message = $"Transaction successful on {p.CreatedAt}",
                Reference = p.Reference,
-               Status = "Successful"
+               Status = p.Status
            }).FirstOrDefaultAsync();
 
            if (result != null) return result;
@@ -51,9 +51,18 @@ namespace BankingLite.Api.Repository
             if (string.IsNullOrEmpty(request.idempotencyKey))
                 throw new InvalidOperationException("idempotency key is missing.");
 
-            if (await _context.ExternalPayment.AnyAsync(u => u.IdempotencyKey == request.idempotencyKey))
-                throw new InvalidOperationException("idempotency key exist.");
-
+            var existingPayment = await _context.ExternalPayment.Where(u => u.IdempotencyKey == request.idempotencyKey)
+                                .FirstOrDefaultAsync();
+            if (existingPayment != null)
+            {
+                return new PaymentResponse
+                {
+                    Message = $"Transaction successful on {existingPayment.CreatedAt}",
+                    Reference = existingPayment.Reference,
+                    Success = true,
+                    Status = existingPayment.Status
+                };
+            }
 
             await using var transaction = await _context.Database.BeginTransactionAsync();
             try
@@ -78,6 +87,7 @@ namespace BankingLite.Api.Repository
                     Success = true,
                     Message = "Payment processed succesfully",
                     Reference = payment.Reference,
+                    Status = payment.Status
                 };
                 
                 await Task.Delay(15000); //testing timeout for 15 secs
