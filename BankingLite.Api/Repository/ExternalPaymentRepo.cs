@@ -75,7 +75,7 @@ namespace BankingLite.Api.Repository
                     Reference = Guid.NewGuid().ToString(),
                     CreatedAt = DateTime.UtcNow,
                     Payload = JsonSerializer.Serialize(request),
-                    Status = "Successful"
+                    Status = request.amount >= 50 ? "Successful" : "Failed"
                 };
 
                 _context.ExternalPayment.Add(payment);
