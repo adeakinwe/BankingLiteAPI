@@ -43,7 +43,7 @@ namespace BankingLite.Api.Controllers
         public async Task<ActionResult<AccountRead>> GetAccountById(int accountId)
         {
             var account = await _accountRepo.GetAccountByIdAsync(accountId);
-            if (account == null) return StatusCode(404, $"Account not found for ID: {accountId}");
+            if (account == null) return NotFound();
             return Ok(account);
         }
 
